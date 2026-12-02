@@ -8,6 +8,11 @@
   body { font-family: Georgia, 'Times New Roman', serif; background: #073B37; color: #FFF2DE;
          margin: 0; padding: 40px 20px 64px; line-height: 1.6; }
   main { max-width: 680px; margin: 0 auto; }
+  header.site { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+  header.site img.icon { width: 54px; height: 54px; border-radius: 12px; }
+  header.site img.mark { height: 40px; }
+  nav.site { margin: 6px 0 34px; font-size: 16.5px; }
+  nav.site a { margin-right: 18px; }
   h1 { font-size: 30px; margin: 0 0 4px; font-weight: 600; }
   h2 { font-size: 20px; margin: 32px 0 6px; color: #E8C08B; font-weight: 600; }
   p, li { font-size: 16.5px; color: rgba(255,242,222,0.92); }
@@ -15,54 +20,101 @@
   .eff { color: rgba(255,242,222,0.6); font-size: 14.5px; }
   a { color: #E8C08B; }
   ul { padding-left: 22px; }
+  footer.site { margin-top: 56px; border-top: 1px solid rgba(232,192,139,0.3);
+         padding-top: 18px; font-size: 15.5px; color: #D5B48B; }
+  footer.site nav { margin-bottom: 10px; font-size: 15.5px; }
+  footer.site nav a { margin-right: 16px; }
 </style>
 </head>
 <body>
 <main>
+  <header class="site">
+    <img class="icon" src="assets/icon-144.png" alt="Aslamtu app icon">
+    <img class="mark" src="assets/wordmark-small.png" alt="Aslamtu, written in calligraphy">
+  </header>
+  <nav class="site">
+    <a href="https://aslamtu.app">Home</a><a href="https://aslamtu.app/help.html">Help</a><a href="https://aslamtu.app/privacy.html">Privacy</a>
+  </nav>
+
   <h1>Aslamtu: Prayer Times &amp; Azan</h1>
   <p class="sub">Privacy Policy</p>
-  <p class="eff">Effective November 7, 2026 · Developer: Muhammad Irfan Dagra</p>
+  <p class="eff">Effective 1 December 2026 · Developer: Muhammad Irfan Dagra</p>
 
-  <p>Aslamtu is a prayer-times and Azan app. It is free, contains no advertising,
-  and was built to work entirely on your phone. This policy explains, plainly,
-  what that means for your information.</p>
+  <p>Aslamtu is a prayer-times and Azan app. It is free and contains no
+  advertising. This policy explains, plainly, what happens with your
+  information. It helps to keep four things separate: the app itself,
+  the services your phone’s platform provides, any email you choose to
+  send us, and this website.</p>
 
-  <h2>We collect nothing</h2>
-  <p>Aslamtu has no user accounts, no server of ours, no analytics, and no
-  third-party tracking. We do not collect, store, receive, sell, or share any
-  personal data — because the app never sends any to us. There is nothing to
-  sell and nothing to share.</p>
+  <h2>Through the app itself: nothing is collected</h2>
+  <p>The app collects nothing about you. There is no account and no
+  sign-up, no analytics, no advertising and no tracking in the app, and
+  we run no server that receives your information. Nothing about you
+  is sent to us by the app, and nothing is sold or shared.</p>
 
-  <h2>What stays on your device</h2>
-  <ul>
-    <li>Your settings — chosen location, calculation method, adjustments, alert
-    choices and voice — are stored only in the app on your device.</li>
-    <li>Prayer times are calculated on the device. Alerts are scheduled
-    locally on the device. Uninstalling the app removes all of this.</li>
-  </ul>
+  <h2>Your times and settings</h2>
+  <p>Your prayer times are calculated on your phone, for your location,
+  and they work offline. Your settings — chosen place, calculation
+  method, adjustments, alert choices and voice — are stored only in
+  the app on your device. Uninstalling the app removes all of this
+  from your phone.</p>
 
   <h2>Location</h2>
-  <p>If you grant location permission, your location is used <em>on the
-  device</em> to calculate prayer times and the Qibla direction. It is not
-  transmitted to us. If you search for a place by name, that lookup is handled
-  by your phone's built-in map service (Apple or Google), and that provider's
-  privacy policy applies to the lookup. You can also choose a city from the
-  app's built-in list, in which case no lookup happens at all.</p>
+  <p>If you grant location permission, your location is used on the
+  device to calculate prayer times and the Qibla direction. It is not
+  transmitted to us. When the app finds your place, your phone’s own
+  map service — Apple’s on an iPhone, Google’s on Android — supplies
+  the place’s name; that lookup is handled by that provider, under
+  their privacy policy. You can also choose a city from the app’s
+  built-in list, in which case no lookup happens at all.</p>
 
-  <h2>Audio</h2>
-  <p>The Azan recordings are bundled inside the app and play on your device.
+  <h2>Your phone’s own backup</h2>
+  <p>If your phone’s own backup is turned on — iCloud on an iPhone, or
+  Google’s backup on Android — your phone may include Aslamtu’s
+  settings in that backup, the same as it does for other apps. This is
+  a service of your phone’s platform, not of Aslamtu: the backup is
+  yours, held by Apple or Google under your own account, and it is
+  not accessible to us. It is also how your settings can return if
+  you move to a new phone and restore your backup there.</p>
+
+  <h2>Alerts and audio</h2>
+  <p>Your alerts are scheduled by your phone itself, and the Azan
+  recordings are bundled inside the app and play on your device.
   Nothing about your listening leaves the device.</p>
 
+  <h2>If you write to us</h2>
+  <p>Contacting us is always your choice. If you email our support
+  address, we receive the email address you write from and the
+  message you send. We use them only to answer you, and your message
+  stays in our mailbox so we can refer back to your question.</p>
+
+  <h2>This website</h2>
+  <p>This website is hosted on GitHub Pages. We add no analytics, no
+  cookies and no tracking to it. As with any web host, GitHub may
+  keep standard server logs — which can include visitors’ internet
+  addresses — for security purposes, under GitHub’s own privacy
+  policy.</p>
+
   <h2>Children</h2>
-  <p>Aslamtu is intended for adults. It does not knowingly collect information
-  from anyone, including children.</p>
+  <p>Aslamtu does not collect information from anyone, including
+  children.</p>
 
   <h2>Changes</h2>
-  <p>If this policy ever changes, the updated version will be posted on this
-  page with a new effective date.</p>
+  <p>If this ever changes, we will say so here before it happens. Any
+  updated version of this policy will be posted on this page with a
+  new effective date, before the change takes effect.</p>
 
   <h2>Contact</h2>
-  <p>Questions about this policy: <a href="mailto:irfandagra@gmail.com">irfandagra@gmail.com</a></p>
+  <p>Questions about this policy: <a href="mailto:support@aslamtu.app">support@aslamtu.app</a></p>
+
+  <footer class="site">
+    <nav>
+      <a href="https://aslamtu.app">Home</a><a href="https://aslamtu.app/help.html">Help</a><a href="https://aslamtu.app/privacy.html">Privacy</a>
+    </nav>
+    Aslamtu: Prayer Times &amp; Azan — free, no ads. The app collects nothing.<br>
+    An initiative by Dagra Initiatives.<br>
+    <a href="mailto:support@aslamtu.app">support@aslamtu.app</a>
+  </footer>
 </main>
 </body>
 </html>
