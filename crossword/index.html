@@ -89,7 +89,7 @@ function check(){let ok=0,total=Object.keys(SOL).length,filled=0; for(const k in
  else msg(ok+' of '+total+' letters correct'+(filled<total?' — keep going.':' — check the red ones.'));}
 function hint(){for(const k of WORDS[cur].cells.map(c=>c.join('-'))){if(letters[k]!==SOL[k]){hints++; letters[k]=SOL[k]; inputs[k].value=SOL[k]; document.getElementById('d'+k).classList.add('correct'); msg('One letter revealed — the rest is yours.'); return;}} msg('This word is already complete.');}
 function clearAll(){letters={}; hints=0; document.getElementById('success').style.display='none'; for(const k in inputs){inputs[k].value=''; document.getElementById('d'+k).classList.remove('correct','wrong');} document.getElementById('shareBtn').style.display='none'; msg('');}
-async function share(){const text='I finished Islamic Crossword #1 on Aslamtu — can you? Play free: https://aslamtu.app/crossword'; if(navigator.share){try{await navigator.share({title:'Aslamtu Crossword',text,url:'https://aslamtu.app/crossword'});}catch(e){}} else {window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');}}
+async function share(){const text='I finished Islamic Crossword #1 on Aslamtu — can you?'; if(navigator.share){try{await navigator.share({title:'Aslamtu Crossword',text,url:'https://aslamtu.app/crossword'});}catch(e){}} else {window.open('https://wa.me/?text='+encodeURIComponent(text+' https://aslamtu.app/crossword'),'_blank');}}
 
 function makeCard(cb){const cv=document.createElement('canvas'); cv.width=1080; cv.height=1080; const x=cv.getContext('2d');
  x.fillStyle='#073B37'; x.fillRect(0,0,1080,1080); x.strokeStyle='#E8C08B'; x.lineWidth=4; x.strokeRect(24,24,1032,1032);
@@ -99,11 +99,11 @@ function makeCard(cb){const cv=document.createElement('canvas'); cv.width=1080; 
   x.font='400 36px Georgia,serif'; x.fillText('Crossword #1 — Complete',540,444);
   const cell=64, gx=(1080-cell*8)/2, gy=486;
   for(let r=0;r<5;r++)for(let c=0;c<8;c++){const k=r+'-'+c, px=gx+c*cell, py=gy+r*cell;
-   if(SOL[k]){x.fillStyle='#FFF2DE'; x.fillRect(px+1,py+1,cell-2,cell-2); x.fillStyle='#073B37'; x.font='700 34px system-ui,sans-serif'; x.fillText(SOL[k],px+cell/2,py+cell/2+13);}
+   if(SOL[k]){x.fillStyle='#E8C08B'; x.fillRect(px+1,py+1,cell-2,cell-2); x.strokeStyle='#073B37'; x.lineWidth=6; x.lineCap='round'; x.lineJoin='round'; x.beginPath(); x.moveTo(px+18,py+cell/2); x.lineTo(px+28,py+cell/2+12); x.lineTo(px+cell-16,py+20); x.stroke();}
    else {x.fillStyle='#01231f'; x.fillRect(px+1,py+1,cell-2,cell-2);}}
   x.fillStyle='#E8C08B'; x.font='700 36px system-ui,sans-serif';
   x.fillText('16 of 16 letters correct'+(hints===0?' · No hints used':' · Hints used: '+hints),540,gy+5*cell+62);
-  x.fillStyle='#FFF2DE'; x.font='400 32px Georgia,serif'; x.fillText('1 Rajab 1448',540,gy+5*cell+112);
+  x.fillStyle='#FFF2DE'; x.font='400 32px Georgia,serif'; x.fillText('1 Rajab 1448 \u00b7 Answers hidden \u2014 no spoilers',540,gy+5*cell+112);
   x.fillStyle='#E8C08B'; x.font='700 34px system-ui,sans-serif'; x.fillText('Play free: aslamtu.app/crossword',540,1010-40);
   cv.toBlob(b=>cb(b),'image/png'); };
  img.src=document.querySelector('.head img').src;}
