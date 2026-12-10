@@ -30,6 +30,12 @@ button{border:1px solid var(--gold);background:transparent;color:var(--gold);pad
 button.primary{background:var(--gold);color:var(--teal)}
 .msg{text-align:center;font-size:16px;font-weight:700;margin-top:14px;min-height:22px;color:var(--gold)}
 .share{display:none;margin:14px auto 0;background:var(--gold);color:var(--teal);border:0;padding:12px 22px;border-radius:999px;font-size:15px;font-weight:800;cursor:pointer}
+.success{display:none;max-width:400px;margin:20px auto 0;background:#194C4B;border:2px solid #E8C08B;border-radius:18px;padding:20px 16px;text-align:center}
+.success img{width:72px;height:72px;border-radius:16px}
+.success h2{margin:8px 0 2px;color:#E8C08B;font-family:Georgia,serif;font-size:24px}
+.success .big{font-size:17px;font-weight:700}
+.success .line{color:#D5B48B;font-size:14px;margin-top:4px}
+.success .btns{margin-top:14px}
 .foot{border-top:1px solid rgba(232,192,139,.4);margin-top:26px;padding-top:14px;text-align:center;font-size:13px;color:var(--gold2);line-height:1.7}
 .foot b{color:var(--ivory)} a{color:var(--gold)}
 </style></head><body><div class="wrap">
@@ -42,6 +48,12 @@ button.primary{background:var(--gold);color:var(--teal)}
 <div class="btns"><button class="primary" onclick="check()">Check answers</button><button onclick="hint()">Reveal a letter</button><button onclick="clearAll()">Clear</button></div>
 <div class="msg" id="msg"></div>
 <div style="text-align:center"><button class="share" id="shareBtn" onclick="share()">Share my result</button></div>
+<div class="success" id="success"><img id="succLogo" alt="Aslamtu logo"><h2>Masha Allah!</h2>
+<div class="big">Crossword #1 — Complete</div>
+<div class="line" id="succScore"></div><div class="line" id="succHints"></div>
+<div class="line">1 Rajab 1448</div>
+<div class="btns"><button class="primary" onclick="saveCard()">Save my result card</button> <button onclick="shareCard()">Share result card</button></div>
+<div class="line" style="margin-top:10px">Post it on your account, your WhatsApp Status, or in the comments on Facebook — and tag @aslamtu.app on Instagram</div></div>
 <div class="foot"><b>Free · No ads · Nothing collected</b><br>Your answers stay on your phone — this page collects nothing.<br>Launching soon, in sha Allah · <a href="https://aslamtu.app">aslamtu.app</a></div>
 </div>
 <script>
@@ -53,7 +65,7 @@ const WORDS={
 const SOL={}; for(const w in WORDS){const word=w.toUpperCase(); WORDS[w].cells.forEach((c,i)=>{SOL[c[0]+'-'+c[1]]=word[i];});}
 const NUMS={"0-0":"1","1-0":"2","1-3":"3","3-2":"4"};
 const CELLWORD={}; for(const w in WORDS) WORDS[w].cells.forEach(c=>{const k=c[0]+'-'+c[1]; (CELLWORD[k]=CELLWORD[k]||[]).push(w);});
-let cur='salah', letters={};
+let cur='salah', letters={}, hints=0;
 const grid=document.getElementById('grid'), inputs={};
 for(let r=0;r<5;r++)for(let c=0;c<8;c++){const k=r+'-'+c,d=document.createElement('div');
  if(SOL[k]){d.className='cell white'; d.id='d'+k; if(NUMS[k]){const n=document.createElement('span');n.className='num';n.textContent=NUMS[k];d.appendChild(n);}
@@ -69,10 +81,35 @@ document.querySelectorAll('.clues span').forEach(s=>s.addEventListener('click',(
 function move(k,dir){const cells=WORDS[cur].cells.map(c=>c.join('-')); let i=cells.indexOf(k); if(i<0)return; i+=dir; if(i>=0&&i<cells.length) inputs[cells[i]].focus();}
 function msg(t){document.getElementById('msg').textContent=t;}
 function check(){let ok=0,total=Object.keys(SOL).length,filled=0; for(const k in SOL){const d=document.getElementById('d'+k); const v=letters[k]||''; if(v)filled++; d.classList.remove('correct','wrong'); if(v===SOL[k]){ok++;d.classList.add('correct');} else if(v)d.classList.add('wrong');}
- if(ok===total){msg('Masha Allah — you finished it! All correct.'); document.getElementById('shareBtn').style.display='inline-block';}
+ if(ok===total){msg('Masha Allah — you finished it! All correct.'); document.getElementById('shareBtn').style.display='inline-block';
+ const s=document.getElementById('success'); s.style.display='block'; document.getElementById('succLogo').src=document.querySelector('.head img').src;
+ document.getElementById('succScore').textContent=ok+' of '+total+' letters correct';
+ document.getElementById('succHints').textContent = hints===0 ? 'No hints used — beautifully done.' : ('Hints used: '+hints);
+ s.scrollIntoView({behavior:'smooth',block:'center'});}
  else msg(ok+' of '+total+' letters correct'+(filled<total?' — keep going.':' — check the red ones.'));}
-function hint(){for(const k of WORDS[cur].cells.map(c=>c.join('-'))){if(letters[k]!==SOL[k]){letters[k]=SOL[k]; inputs[k].value=SOL[k]; document.getElementById('d'+k).classList.add('correct'); msg('One letter revealed — the rest is yours.'); return;}} msg('This word is already complete.');}
-function clearAll(){letters={}; for(const k in inputs){inputs[k].value=''; document.getElementById('d'+k).classList.remove('correct','wrong');} document.getElementById('shareBtn').style.display='none'; msg('');}
+function hint(){for(const k of WORDS[cur].cells.map(c=>c.join('-'))){if(letters[k]!==SOL[k]){hints++; letters[k]=SOL[k]; inputs[k].value=SOL[k]; document.getElementById('d'+k).classList.add('correct'); msg('One letter revealed — the rest is yours.'); return;}} msg('This word is already complete.');}
+function clearAll(){letters={}; hints=0; document.getElementById('success').style.display='none'; for(const k in inputs){inputs[k].value=''; document.getElementById('d'+k).classList.remove('correct','wrong');} document.getElementById('shareBtn').style.display='none'; msg('');}
 async function share(){const text='I finished Islamic Crossword #1 on Aslamtu — can you? Play free: https://aslamtu.app/crossword'; if(navigator.share){try{await navigator.share({title:'Aslamtu Crossword',text,url:'https://aslamtu.app/crossword'});}catch(e){}} else {window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');}}
+
+function makeCard(cb){const cv=document.createElement('canvas'); cv.width=1080; cv.height=1080; const x=cv.getContext('2d');
+ x.fillStyle='#073B37'; x.fillRect(0,0,1080,1080); x.strokeStyle='#E8C08B'; x.lineWidth=4; x.strokeRect(24,24,1032,1032);
+ const img=new Image(); img.onload=()=>{ x.drawImage(img,440,56,200,200);
+  x.textAlign='center'; x.fillStyle='#E8C08B'; x.font='700 44px Georgia,serif'; x.fillText('ASLAMTU',540,310);
+  x.fillStyle='#FFF2DE'; x.font='700 54px Georgia,serif'; x.fillText('Masha Allah!',540,392);
+  x.font='400 36px Georgia,serif'; x.fillText('Crossword #1 — Complete',540,444);
+  const cell=64, gx=(1080-cell*8)/2, gy=486;
+  for(let r=0;r<5;r++)for(let c=0;c<8;c++){const k=r+'-'+c, px=gx+c*cell, py=gy+r*cell;
+   if(SOL[k]){x.fillStyle='#FFF2DE'; x.fillRect(px+1,py+1,cell-2,cell-2); x.fillStyle='#073B37'; x.font='700 34px system-ui,sans-serif'; x.fillText(SOL[k],px+cell/2,py+cell/2+13);}
+   else {x.fillStyle='#01231f'; x.fillRect(px+1,py+1,cell-2,cell-2);}}
+  x.fillStyle='#E8C08B'; x.font='700 36px system-ui,sans-serif';
+  x.fillText('16 of 16 letters correct'+(hints===0?' · No hints used':' · Hints used: '+hints),540,gy+5*cell+62);
+  x.fillStyle='#FFF2DE'; x.font='400 32px Georgia,serif'; x.fillText('1 Rajab 1448',540,gy+5*cell+112);
+  x.fillStyle='#E8C08B'; x.font='700 34px system-ui,sans-serif'; x.fillText('Play free: aslamtu.app/crossword',540,1010-40);
+  cv.toBlob(b=>cb(b),'image/png'); };
+ img.src=document.querySelector('.head img').src;}
+function saveCard(){makeCard(b=>{const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='aslamtu-crossword-1-result.png'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); msg('Result card saved — post it wherever you like.');});}
+async function shareCard(){makeCard(async b=>{const f=new File([b],'aslamtu-crossword-1-result.png',{type:'image/png'});
+ if(navigator.canShare && navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Aslamtu Crossword',text:'I finished Islamic Crossword #1 on Aslamtu — can you? https://aslamtu.app/crossword'});}catch(e){}}
+ else{const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='aslamtu-crossword-1-result.png'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); msg('Result card saved — now you can post it.');}});}
 select('1-0');
 </script></body></html>
